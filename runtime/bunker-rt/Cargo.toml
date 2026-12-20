@@ -1,0 +1,17 @@
+[package]
+name = "bunker-rt"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/bunkerdotfun/bunker-lang"
+publish = false
+description = "The runtime that every program compiled by bunkerc links: post-quantum signer checks (SIMD-0759 typed signers on edgenet, Bunker PQ vaults on mainnet), safe PDA creation, checked data reading, events."
+
+[dependencies]
+pinocchio = { version = "0.12.0", default-features = false, features = ["cpi", "copy"] }
+pinocchio-system = "0.7.1"
+# `curve25519` gives create_program_address off chain (tests); on chain it is the syscall.
+solana-address = { version = "2.9.1", features = ["copy", "curve25519", "decode"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

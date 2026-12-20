@@ -1,0 +1,11 @@
+# Post-quantum proof vectors (copied from Bunker's bunker-pq crate), read by src/pq.rs tests.
+# A proof is sha256(ML-DSA-44 public key) || bump, in hex; the address is its SIMD-0759 typed signer:
+# create_program_address(["typed-signer", [0x01], sha256(pk), [bump]], System Program).
+# seed-00-1f is blueshift-gg/solana-sdk's seed_to_address vector (seed 00 01 .. 1f); the others are
+# the public edgenet wallets (address and proof appear in every transaction they sign).
+#
+# name        proof (33 bytes, hex)                                               address (base58)
+seed-00-1f    7b23206e4dcccb0e31ebf5983ea3690ef755e204341c8e726e7f8ec177869ca7fd  ANs5WiVVQwFjf89gEkMyDbSHCfKm2UznpRjMCkhfaRGz
+admin         5d74acb94a478263a6bb9418952b2fb7ef1f0f6b122c6822155fdbb4d369175efe  HfP1zYme9e82SEF4YTa2fRZixr587avoQwdWo6kuoXnU
+creator1      1b8dcd3943607499867835719edb17651fbdae3e16dd7475308c7661615a449bfd  6M9fVx4V9CMN639cmHmwnzWH7XpMNWZgFkAns6o7TUDE
+trader1       3c648c5ce79a551196150d37cdbf0de994e10aba10015f0311adee9c57082c4ffe  CudSdgL9shM3A7dBsUYiwGWXv1LHRoMGzvif9fFVbx7D
