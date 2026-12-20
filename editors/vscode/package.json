@@ -1,0 +1,45 @@
+{
+  "name": "bunkerlang",
+  "displayName": "BunkerLang",
+  "description": "BunkerLang (.bunker) for Solana programs where every authority is post-quantum: highlighting, brackets and snippets",
+  "version": "0.1.0",
+  "publisher": "bunkerdotfun",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bunkerdotfun/bunker-lang"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "bunker",
+        "aliases": ["BunkerLang", "bunker"],
+        "extensions": [".bunker"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bunker",
+        "scopeName": "source.bunker",
+        "path": "./syntaxes/bunker.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "bunker",
+        "path": "./snippets/bunker.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce@3.2.1 package --no-dependencies --allow-missing-repository"
+  }
+}

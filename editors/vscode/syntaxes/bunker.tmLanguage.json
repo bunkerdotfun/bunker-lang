@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "BunkerLang",
+  "scopeName": "source.bunker",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#items" },
+    { "include": "#signers" },
+    { "include": "#keywords" },
+    { "include": "#numbers" },
+    { "include": "#tags" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.documentation.bunker", "match": "///.*$" },
+        { "name": "comment.line.double-slash.bunker", "match": "//.*$" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.bunker",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "name": "constant.character.escape.bunker", "match": "\\\\[nt\"\\\\]" }]
+    },
+    "items": {
+      "patterns": [
+        {
+          "match": "\\b(program|state|event|error|instruction|fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": { "1": { "name": "keyword.declaration.bunker" }, "2": { "name": "entity.name.type.bunker" } }
+        },
+        {
+          "match": "\\b(const)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": { "1": { "name": "keyword.declaration.bunker" }, "2": { "name": "variable.other.constant.bunker" } }
+        }
+      ]
+    },
+    "signers": {
+      "patterns": [
+        { "name": "storage.type.pq-signer.bunker", "match": "\\bpq\\s+signer\\b" },
+        { "name": "storage.type.fee-payer.bunker", "match": "\\bfee_payer\\b" },
+        { "name": "invalid.illegal.plain-signer.bunker", "match": "(?<!pq\\s)\\bsigner\\b" },
+        { "name": "storage.type.account.bunker", "match": "\\b(account|program)\\b" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.bunker", "match": "\\b(if|else|require|fail|return|emit|let)\\b" },
+        { "name": "storage.modifier.bunker", "match": "\\b(mut|init|seeds|has_one|payer|address(?=\\s*\\())\\b" },
+        { "name": "keyword.other.bunker", "match": "\\b(id|as)\\b" },
+        { "name": "support.type.primitive.bunker", "match": "\\b(u8|u16|u32|u64|u128|i64|bool|address)\\b" },
+        { "name": "support.function.builtin.bunker", "match": "\\b(min|max|mul_div|mul_div_up|log|pay)\\b(?=\\s*\\()" },
+        { "name": "support.function.builtin.bunker", "match": "\\bsol\\.transfer\\b" },
+        { "name": "support.variable.clock.bunker", "match": "\\bclock\\.(slot|epoch|unix_timestamp)\\b" },
+        { "name": "support.variable.property.bunker", "match": "(?<=\\.)(key|lamports)\\b" },
+        { "name": "support.class.program.bunker", "match": "\\b(System|Token|Token2022|AssociatedToken|Memo)\\b" },
+        { "name": "constant.language.bunker", "match": "\\b(true|false)\\b" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.hex.bunker", "match": "\\b0x[0-9a-fA-F_]+\\b" },
+        { "name": "constant.numeric.decimal.bunker", "match": "\\b[0-9][0-9_]*\\b" }
+      ]
+    },
+    "tags": {
+      "name": "constant.numeric.tag.bunker",
+      "match": "@[0-9]+"
+    }
+  }
+}

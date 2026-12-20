@@ -1,0 +1,43 @@
+{
+  "program": {
+    "prefix": "program",
+    "body": ["/// ${2:What this program does.}", "program ${1:name}", "", "$0"],
+    "description": "A BunkerLang program"
+  },
+  "state": {
+    "prefix": "state",
+    "body": ["state ${1:Name} {", "\towner: address", "\t$0", "\tbump: u8", "}"],
+    "description": "An account type this program owns"
+  },
+  "instruction": {
+    "prefix": "instruction",
+    "body": [
+      "/// ${3:What it does.}",
+      "instruction ${1:name}(${2:amount: u64})",
+      "\towner: pq signer",
+      "\t${4:thing}: ${5:State} mut seeds(\"${4:thing}\", owner) has_one(owner)",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "An instruction with a post-quantum signer"
+  },
+  "init": {
+    "prefix": "init",
+    "body": [
+      "instruction ${1:open}",
+      "\towner:  pq signer mut",
+      "\t${2:thing}: ${3:State} init seeds(\"${2:thing}\", owner) payer(owner)",
+      "\tsystem: program System",
+      "{",
+      "\t${2:thing}.owner = owner.key$0",
+      "}"
+    ],
+    "description": "An instruction that creates a state account at a PDA"
+  },
+  "require": {
+    "prefix": "require",
+    "body": ["require ${1:condition} else ${2:Error}"],
+    "description": "Fail with an error unless the condition holds"
+  }
+}
