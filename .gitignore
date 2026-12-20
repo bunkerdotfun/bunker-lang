@@ -1,0 +1,7 @@
+/target
+*-keypair.json
+/tests/vm/target
+/runtime/bunker-rt/target
+/node_modules
+/keys/
+*.vsix

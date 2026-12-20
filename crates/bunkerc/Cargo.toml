@@ -1,0 +1,16 @@
+[package]
+name = "bunkerc"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/bunkerdotfun/bunker-lang"
+publish = false
+description = "The BunkerLang compiler: .bunker source to a Pinocchio program for Solana, where every authority is a post-quantum signer."
+
+[dependencies]
+sha2 = "0.10"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[[bin]]
+name = "bunkerc"
+path = "src/main.rs"

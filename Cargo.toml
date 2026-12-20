@@ -1,0 +1,5 @@
+[workspace]
+resolver = "2"
+members = ["crates/bunkerc"]
+# The runtime builds for Solana with the generated programs; the VM tests pull in Mollusk.
+exclude = ["runtime/bunker-rt", "tests/vm", "target"]
