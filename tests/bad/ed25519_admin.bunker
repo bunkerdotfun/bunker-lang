@@ -1,0 +1,11 @@
+/// Refused: an ordinary Ed25519 wallet as the authority.
+program bad
+
+state Config { admin: address }
+
+instruction set_admin
+    admin:  signer
+    config: Config mut
+{
+    config.admin = admin.key
+}

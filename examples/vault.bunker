@@ -1,0 +1,49 @@
+/// A SOL vault that only its post-quantum owner can withdraw from.
+/// A sponsor with an ordinary wallet may pay the rent to open it; it gains nothing by that.
+program vault
+
+state Vault {
+    owner: address
+    total: u64
+    bump: u8
+}
+
+event Deposited { vault: address, amount: u64 }
+event Withdrawn { vault: address, amount: u64 }
+
+error ZeroAmount "The amount must be more than zero"
+error NotEnough "The vault holds less than that"
+
+/// Opens a vault for `owner`; `sponsor` pays the rent.
+instruction open
+    owner:   pq signer
+    sponsor: fee_payer
+    vault:   Vault init seeds("vault", owner) payer(sponsor)
+    system:  program System
+{
+    vault.owner = owner.key
+}
+
+instruction deposit(amount: u64)
+    owner:  pq signer mut
+    vault:  Vault mut seeds("vault", owner) has_one(owner)
+    system: program System
+{
+    require amount > 0 else ZeroAmount
+    sol.transfer(owner, vault, amount)
+    vault.total += amount
+    emit Deposited { vault: vault.key, amount }
+}
+
+/// Sends `amount` to any account the owner names.
+instruction withdraw(amount: u64)
+    owner: pq signer
+    vault: Vault mut seeds("vault", owner) has_one(owner)
+    to:    account mut
+{
+    require amount > 0 else ZeroAmount
+    require amount <= vault.total else NotEnough
+    vault.total -= amount
+    pay(vault, to, amount)
+    emit Withdrawn { vault: vault.key, amount }
+}

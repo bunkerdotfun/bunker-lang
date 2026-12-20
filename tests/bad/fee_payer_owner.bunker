@@ -1,0 +1,12 @@
+/// Refused: storing a fee payer's address makes an Ed25519 key an authority.
+program bad
+
+state Vault { owner: address  bump: u8 }
+
+instruction open
+    sponsor: fee_payer
+    vault:  Vault init seeds("vault", sponsor) payer(sponsor)
+    system: program System
+{
+    vault.owner = sponsor.key
+}

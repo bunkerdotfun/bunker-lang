@@ -1,0 +1,48 @@
+/// A counter that only its post-quantum owner can add to.
+program counter
+
+/// One counter per owner, at the program address ["counter", owner].
+state Counter {
+    owner: address
+    count: u64
+    /// Filled in by `init`; `seeds(...)` checks use it.
+    bump: u8
+}
+
+event Added {
+    counter: address
+    amount: u64
+    count: u64
+}
+
+error ZeroAmount "The amount must be more than zero"
+
+/// Opens the owner's counter. The owner pays the rent.
+instruction open
+    owner:   pq signer mut
+    counter: Counter init seeds("counter", owner) payer(owner)
+    system:  program System
+{
+    counter.owner = owner.key
+}
+
+/// Adds `amount`.
+instruction add(amount: u64)
+    owner:   pq signer
+    counter: Counter mut seeds("counter", owner) has_one(owner)
+{
+    require amount > 0 else ZeroAmount
+    counter.count += amount
+    emit Added { counter: counter.key, amount, count: counter.count }
+}
+
+/// Moves `amount` from the owner's counter to any other counter.
+instruction give(amount: u64)
+    owner: pq signer
+    from:  Counter mut seeds("counter", owner) has_one(owner)
+    to:    Counter mut
+{
+    require amount > 0 else ZeroAmount
+    from.count -= amount
+    to.count += amount
+}

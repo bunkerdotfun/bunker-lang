@@ -1,0 +1,68 @@
+/// Linear SOL vesting from a creator to a beneficiary. Both are post-quantum.
+program vesting
+
+/// Longest schedule, in slots (about a year at 400 ms).
+const MAX_DURATION: u64 = 80_000_000
+
+state Grant {
+    creator: address
+    beneficiary: address
+    total: u64
+    claimed: u64
+    start: u64
+    end: u64
+    bump: u8
+}
+
+event Created { grant: address, beneficiary: address, total: u64, start: u64, end: u64 }
+event Claimed { grant: address, amount: u64, claimed: u64 }
+
+error ZeroAmount "The amount must be more than zero"
+error BadSchedule "The end must come after the start, within MAX_DURATION slots"
+error NothingVested "Nothing to claim yet"
+
+/// How much of `total` has vested at slot `now`.
+fn vested(total: u64, start: u64, end: u64, now: u64) -> u64 {
+    if now <= start {
+        return 0
+    }
+    if now >= end {
+        return total
+    }
+    return mul_div(total, now - start, end - start)
+}
+
+/// Locks `total` lamports for `beneficiary`, vesting from slot `start` to slot `end`.
+instruction create(beneficiary: address, total: u64, start: u64, end: u64)
+    creator: pq signer mut
+    grant:   Grant init seeds("grant", creator, beneficiary) payer(creator)
+    system:  program System
+{
+    require total > 0 else ZeroAmount
+    require end > start && end - start <= MAX_DURATION else BadSchedule
+    grant.creator = creator.key
+    grant.beneficiary = beneficiary
+    grant.total = total
+    grant.start = start
+    grant.end = end
+    sol.transfer(creator, grant, total)
+    emit Created { grant: grant.key, beneficiary, total, start, end }
+}
+
+/// Pays the beneficiary everything vested so far.
+instruction claim
+    beneficiary: pq signer mut
+    grant:       Grant mut has_one(beneficiary)
+{
+    let amount = vested(grant.total, grant.start, grant.end, clock.slot) - grant.claimed
+    if amount == 0 {
+        fail NothingVested
+    }
+    grant.claimed += amount
+    pay(grant, beneficiary, amount)
+    emit Claimed { grant: grant.key, amount, claimed: grant.claimed }
+    if grant.claimed == grant.total {
+        log("fully vested and claimed")
+        return
+    }
+}
