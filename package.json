@@ -1,0 +1,7 @@
+{
+  "name": "bunkerlang-tools",
+  "private": true,
+  "type": "module",
+  "description": "Scripts in tools/ (deploy, mainnet rehearsal, edgenet run, mainnet smoke) and the IDL client in clients/ts. They use @bunker/core, Bunker's SDK, from a bunker/sol checkout beside this repo; tools/mainnet-rehearsal/run.sh links its node_modules.",
+  "license": "Apache-2.0"
+}
