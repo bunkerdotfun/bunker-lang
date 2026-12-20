@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-20T18:06:45.657Z",
+  "program": "BnkHubTviXP313NBdhRuV9KNwUMGbHNwf56LKZYnDKS4",
+  "signer": {
+    "scheme": "ml-dsa-44",
+    "vector": "3d6JM17Et7nZfuKw8tVqGQCfBoSCSe3Hg1QcjjhW4p7L",
+    "dev_wallet": "GsasicMoBy6rM9scnTLLSiSSrgv6Jcg59hR7PfCmgfco"
+  },
+  "signature": "61kMJcJrTakNy83NtUqVcZC4ebFdL8nY6Hd97tKcKToUrAmuYdBHh2ktwiehKCmhteNNwZ8JbhvYatxZCHrg8wkA",
+  "computeUnits": 268550,
+  "bytes": 2837,
+  "refused": {
+    "ed25519_as_pq_signer": "NotPqSigner"
+  }
+}

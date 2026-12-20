@@ -1,0 +1,211 @@
+{
+  "note": "Rehearsal on a local validator started with the mainnet-beta feature set and clones of the Bunker Vector and verifier programs. These signatures exist only on that local ledger, not on mainnet.",
+  "rpc": "http://127.0.0.1:28899",
+  "at": "2026-12-20T17:45:03.118Z",
+  "programs": {
+    "hello": "BnkHubTviXP313NBdhRuV9KNwUMGbHNwf56LKZYnDKS4",
+    "tipjar": "BnkRiay13MKxbuCpeungrzzrCX3FS3gnpnHhbj67KvB3",
+    "escrow": "BnkGG11nrHy2B12wVQeFGZmcddsFvFravRCKQ1oiRAYG",
+    "poll": "BnkNmYgsU7DtGXLX5Yc4pmRBsqGLZt2cik7dcYUg5q4E",
+    "config": "BnkoCSMs88xMgAsSadGLLtuHpD9kVZ2GYzh2vAAHsYEf"
+  },
+  "report": [
+    {
+      "what": "hello.say_hello",
+      "scheme": "falcon512",
+      "signature": "5f1XgUKSFf2Xam4WPDL8k9MNawHtenetniZiTE7yjT4Bor3AJt996FLhEv4BqP5oEvXXZn53WSN8bRDcKZG7mfY5",
+      "computeUnits": 186359,
+      "bytes": 1083
+    },
+    {
+      "what": "hello.say_hello",
+      "scheme": "mldsa44",
+      "signature": "2A6ehwzjiNswyQNpVNZ8oiMzD8qigqF2J8Q98AtN7pHbvwgjyNQazcMYyX8t91rZde3kN3s6UrZf9nYU7NLjJZ5w",
+      "computeUnits": 268537,
+      "bytes": 2837
+    },
+    {
+      "what": "hello.say_hello",
+      "scheme": "xmss",
+      "signature": "3cRWNouuXcuYA7Y9w3cG9WtRrqQVzCW5XngHHsFwiwjdQALss6VZ7jJEAJfVBmeReYgtcLtiLgzFUnkd72BBoHwz",
+      "computeUnits": 44110,
+      "bytes": 1531
+    },
+    {
+      "what": "tipjar.open",
+      "scheme": "falcon512",
+      "signature": "2JyUSkFX23395ksf8N683yagTMEmLeUKzesSLQttGQFSRDwhgHNstSXg9KtFoo6urSTUkuU4oNh2Guupw9KLaJEK",
+      "computeUnits": 178817,
+      "bytes": 1149
+    },
+    {
+      "what": "tipjar.tip",
+      "scheme": "ed25519",
+      "signature": "492D3JLqy86vwf4bDudbJi1ryB8nQREcSa3gvGrafkLrmgMxfvZgHZZhGUaaGaS4XgJoy2bqaJQkyatAi2a1XXbA",
+      "computeUnits": 1857,
+      "bytes": 258
+    },
+    {
+      "what": "tipjar.tip",
+      "scheme": "ed25519",
+      "signature": "4DWpVyd5JvXd2bkdjYf991rQe6u5oK842u97JVQC3XvZy3TSSDa1RU4dLeQvpCqWKJnqVVjJn5MUQR54J4g5k6SK",
+      "computeUnits": 1857,
+      "bytes": 354
+    },
+    {
+      "what": "tipjar.withdraw",
+      "scheme": "falcon512",
+      "signature": "4QXKpdbZY4n8akNNT4pbv8z5R2bGCsAx1mK8wwMsTdPzQ9jDYLFjuZhqvksbzyUmy6BnKK5cUvQvU1jeFLx8xsDU",
+      "computeUnits": 188228,
+      "bytes": 1124
+    },
+    {
+      "what": "escrow.make",
+      "scheme": "falcon512",
+      "signature": "3GvXN6pP6ckGvEgrPBkzDki2HYtgziqNSRC8s5g9td7LSKLzo2XbQrm1rDNmXCFkWheXmxSAVeZoYaLkPBdjo125",
+      "computeUnits": 190602,
+      "bytes": 1205
+    },
+    {
+      "what": "escrow.claim",
+      "scheme": "mldsa44",
+      "signature": "4fFx2wZoSVmRbvV7kxRMLYsk51B4KtUbp11MTHRwUm5NWGSyZxRtjrWH4ZdToYhmG4yWrBsho4LnVzqvGukNScCE",
+      "computeUnits": 269164,
+      "bytes": 2870
+    },
+    {
+      "what": "escrow.make",
+      "scheme": "falcon512",
+      "signature": "5Mf5amW4QuQ17AJEXaCfnym1CbLWnCCcDzjwQTQpWFfGn76KBz4yJufxU4ztqtvncHQijG5vcnReAuFwUsEqC29w",
+      "computeUnits": 181151,
+      "bytes": 1205
+    },
+    {
+      "what": "escrow.refund",
+      "scheme": "falcon512",
+      "signature": "57gGu8qzj7tFsB94TWJZDF9JSPzeAM6Tmbgopvzh5eRxEJDNs7yrNpiSu3p2sUcNxHdzx4QbGfsR3XEvi8hrqbBt",
+      "computeUnits": 176876,
+      "bytes": 1116
+    },
+    {
+      "what": "poll.create",
+      "scheme": "falcon512",
+      "signature": "49MYC6fahtMAwf1yXZr7MUsuYXLKbtgawu2wf5hWz8XaZnHBurMzpQZF5qyWCaHMzBwPUzvZVQAwgHjXRHNzjD1X",
+      "computeUnits": 189753,
+      "bytes": 1165
+    },
+    {
+      "what": "poll.vote",
+      "scheme": "falcon512",
+      "signature": "2dQhRcYGQfcHvpQG6n4NB6FnGgc11PTt8Z111qk19xzFAgPVN6uHHCTYg7BMUhYd5pBAiy5xCExMDNxkmH1CHWk6",
+      "computeUnits": 183012,
+      "bytes": 1183
+    },
+    {
+      "what": "poll.vote",
+      "scheme": "mldsa44",
+      "signature": "3pJLTwq4F61PKWzSwYBoLeDLJ6Q6gydKV5JMciPxkbVBEgnpuYrh5LynR6M8kh42fC58wUz1LeciRXRjTv9LT1iw",
+      "computeUnits": 272126,
+      "bytes": 2937
+    },
+    {
+      "what": "config.init",
+      "scheme": "falcon512",
+      "signature": "NVoirbUgXuxK9KChw6QideTnSYFmmBHtDe3HRP8GuNVRD51qsyjHWXReNTTdABzndYeqVa3sQ1GjpGoV4JfxUgN",
+      "computeUnits": 191120,
+      "bytes": 1151
+    },
+    {
+      "what": "config.set_fee",
+      "scheme": "falcon512",
+      "signature": "3vBSntMeaXHvQj1Wuvk3AiboKfJD647xRLNUC5M6CA6i8jM4GTNxhHQZxyunR6ney1QE8KNjLuG62zLi4Y4tgN8L",
+      "computeUnits": 186671,
+      "bytes": 1118
+    },
+    {
+      "what": "config.propose_admin",
+      "scheme": "falcon512",
+      "signature": "VwPuusEkyn9HYCdppLQX3dhi5hHxADp5MyVpiZJ7isaj7ApkNQdzg4cX6JUjAjrd7D5YsuF2512o6Srf1XpoB4H",
+      "computeUnits": 186273,
+      "bytes": 1148
+    },
+    {
+      "what": "config.accept_admin",
+      "scheme": "mldsa44",
+      "signature": "4hTJdawZwV1vDuDNRctjFPxwgRiLAY3gm8N9YuVsaQ1pLsSmWdGSJC8bMTNGxJHqkHCZTsnqZQd6birGPSx2v1h3",
+      "computeUnits": 268613,
+      "bytes": 2870
+    },
+    {
+      "what": "config.set_fee",
+      "scheme": "mldsa44",
+      "signature": "5AnY9yzzUiskPXP8tEQbiAgsjwJH216KkyrwyJo7c3fH5wF42YKajw1Q8TZbSSK8WACAmnUXJwZqw3kV126N1bCJ",
+      "computeUnits": 268485,
+      "bytes": 2872
+    },
+    {
+      "what": "upgrade hello (loader-v3 Upgrade through Vector)",
+      "scheme": "falcon512",
+      "signature": "4Uqh8W2tWN97hGWyh5sZNmx6PfDkbQM7nxaPTi892aaDJEXcDM5oD9RVPnVCFq3Huz7xuPyLKcGeaxNrwrmb4TA2",
+      "computeUnits": 186994,
+      "bytes": 1251
+    },
+    {
+      "what": "hello.say_hello after the PQ-signed upgrade",
+      "scheme": "falcon512",
+      "signature": "5yGAG51GAC4NrmN38becgkgnez14W3FvGfGpTD4rvUZLKZ6QJJAm5aALen6GpEzTjKaFLvQwNSMRLsXLwuVhv9Gu",
+      "computeUnits": 176248,
+      "bytes": 1083
+    }
+  ],
+  "refusals": [
+    {
+      "what": "hello by an Ed25519 wallet, naming a real vault",
+      "error": "NotPqSigner"
+    },
+    {
+      "what": "hello by a vault, naming another vault's Vector account",
+      "error": "NotPqSigner"
+    },
+    {
+      "what": "tipjar.withdraw by another vault",
+      "error": "WrongSeeds"
+    },
+    {
+      "what": "tipjar.withdraw by an Ed25519 wallet",
+      "error": "NotPqSigner"
+    },
+    {
+      "what": "escrow.refund before the deadline",
+      "error": "BeforeDeadline"
+    },
+    {
+      "what": "escrow.claim twice",
+      "error": "Settled"
+    },
+    {
+      "what": "escrow.claim after the deadline",
+      "error": "PastDeadline"
+    },
+    {
+      "what": "poll.vote twice",
+      "error": "AlreadyInitialized"
+    },
+    {
+      "what": "poll.vote by an Ed25519 wallet",
+      "error": "NotPqSigner"
+    },
+    {
+      "what": "config.set_fee above the cap",
+      "error": "FeeTooHigh"
+    },
+    {
+      "what": "config.set_fee by the old admin",
+      "error": "HasOne"
+    },
+    {
+      "what": "upgrade hello with the old Ed25519 key",
+      "error": "IncorrectAuthority"
+    }
+  ]
+}

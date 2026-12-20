@@ -1,0 +1,77 @@
+{
+  "hello": {
+    "program_id": "BnkHubTviXP313NBdhRuV9KNwUMGbHNwf56LKZYnDKS4",
+    "sha256": "f353b6e30f3ed0d1cec1df9c2b2aedd9a6c586a9a76e235aae42e6fe940a3188",
+    "bytes": 7832,
+    "authority": "GsasicMoBy6rM9scnTLLSiSSrgv6Jcg59hR7PfCmgfco",
+    "deployed_slot": "483894129",
+    "source": "examplescode/hello.bunker",
+    "target": "mainnet",
+    "at": "2026-12-20T18:02:38+00:00",
+    "deploy_signature": "3o8dwu4D18Mw7ncD66mxgr3eeaqPopCaE54jagYJ4fqx5a6837drMn85QUtZ7kej5cgGN5WyGHRrFdnjAmSnUiK1",
+    "authority_vault": {
+      "vector": "3d6JM17Et7nZfuKw8tVqGQCfBoSCSe3Hg1QcjjhW4p7L",
+      "scheme": "ml-dsa-44"
+    }
+  },
+  "tipjar": {
+    "program_id": "BnkRiay13MKxbuCpeungrzzrCX3FS3gnpnHhbj67KvB3",
+    "sha256": "7f280815032bfe072b55ab5d95dfd4fe31f5679a34093366a35316a70ada1e07",
+    "bytes": 21432,
+    "authority": "GsasicMoBy6rM9scnTLLSiSSrgv6Jcg59hR7PfCmgfco",
+    "deployed_slot": "483894290",
+    "source": "examplescode/tipjar.bunker",
+    "target": "mainnet",
+    "at": "2026-12-20T18:03:13+00:00",
+    "deploy_signature": "5LH8XmLZ9MxfmU5vNKf1faEyscRpVMnR4PMyBaA9p4WTQjwQGgcXDHS28gpbhGUmRcQhBX1jQ7qmESiTKxkrWtxp",
+    "authority_vault": {
+      "vector": "3d6JM17Et7nZfuKw8tVqGQCfBoSCSe3Hg1QcjjhW4p7L",
+      "scheme": "ml-dsa-44"
+    }
+  },
+  "escrow": {
+    "program_id": "BnkGG11nrHy2B12wVQeFGZmcddsFvFravRCKQ1oiRAYG",
+    "sha256": "9f15148c49007aecc0439700b23dd430a9f567576caa233243f0e688e3b58144",
+    "bytes": 22384,
+    "authority": "GsasicMoBy6rM9scnTLLSiSSrgv6Jcg59hR7PfCmgfco",
+    "deployed_slot": "483894595",
+    "source": "examplescode/escrow.bunker",
+    "target": "mainnet",
+    "at": "2026-12-20T18:04:18+00:00",
+    "deploy_signature": "RAD3h3GUjeka5ndteRiLmuBxeAM7wGYBv9WL8zqsRetd7q6qWdRVkAXmuUJmjqYyjd5DfxEHEiXKe25wEhA2qdd",
+    "authority_vault": {
+      "vector": "3d6JM17Et7nZfuKw8tVqGQCfBoSCSe3Hg1QcjjhW4p7L",
+      "scheme": "ml-dsa-44"
+    }
+  },
+  "poll": {
+    "program_id": "BnkNmYgsU7DtGXLX5Yc4pmRBsqGLZt2cik7dcYUg5q4E",
+    "sha256": "67c872d4fd64336f11821a6c93e190ff9e75234285741b3693284859f6cb2148",
+    "bytes": 20752,
+    "authority": "GsasicMoBy6rM9scnTLLSiSSrgv6Jcg59hR7PfCmgfco",
+    "deployed_slot": "483894802",
+    "source": "examplescode/poll.bunker",
+    "target": "mainnet",
+    "at": "2026-12-20T18:05:02+00:00",
+    "deploy_signature": "yDzA6uWqwaxLFwzQQRmZfygS5DVm6UpCxUWPxXbdYquXTc16aspk3DkAQ9jt434tGZwvjCiDMZszN9ouKKo6Jhg",
+    "authority_vault": {
+      "vector": "3d6JM17Et7nZfuKw8tVqGQCfBoSCSe3Hg1QcjjhW4p7L",
+      "scheme": "ml-dsa-44"
+    }
+  },
+  "config": {
+    "program_id": "BnkoCSMs88xMgAsSadGLLtuHpD9kVZ2GYzh2vAAHsYEf",
+    "sha256": "3d39d83e41116e01cf078fd55c5e1f545ad8816ad168025d75856d91ff7845de",
+    "bytes": 22944,
+    "authority": "GsasicMoBy6rM9scnTLLSiSSrgv6Jcg59hR7PfCmgfco",
+    "deployed_slot": "483894966",
+    "source": "examplescode/config.bunker",
+    "target": "mainnet",
+    "at": "2026-12-20T18:05:27+00:00",
+    "deploy_signature": "KbRuk6U4x7GsfaT6LDqgxULhM5iYPjF5yTty4oooCGUMHUVb9dHabe7guauJvXY8Lmt4xqvD5VsRBGDnGJ1KTpJ",
+    "authority_vault": {
+      "vector": "3d6JM17Et7nZfuKw8tVqGQCfBoSCSe3Hg1QcjjhW4p7L",
+      "scheme": "ml-dsa-44"
+    }
+  }
+}

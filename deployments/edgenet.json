@@ -1,0 +1,52 @@
+{
+  "hello": {
+    "program_id": "BnkHubTviXP313NBdhRuV9KNwUMGbHNwf56LKZYnDKS4",
+    "sha256": "813a82b6bc21a4eefc0b9af4c072e6caa9ae63b2f234debc80449b276d70cbfd",
+    "bytes": 6552,
+    "authority": "HyCJ3NA8CjxqPRaZVPktxXaky2uYbnd3iJDkvkp9MHvN",
+    "deployed_slot": "1329273",
+    "source": "examplescode/hello.bunker",
+    "target": "edgenet",
+    "at": "2026-12-20T18:00:33+00:00"
+  },
+  "tipjar": {
+    "program_id": "BnkRiay13MKxbuCpeungrzzrCX3FS3gnpnHhbj67KvB3",
+    "sha256": "e352a0c5614065654845fde6a4d48fb8eee9d9a902d42e847b8c378547362ea0",
+    "bytes": 20440,
+    "authority": "HyCJ3NA8CjxqPRaZVPktxXaky2uYbnd3iJDkvkp9MHvN",
+    "deployed_slot": "1329294",
+    "source": "examplescode/tipjar.bunker",
+    "target": "edgenet",
+    "at": "2026-12-20T18:00:37+00:00"
+  },
+  "escrow": {
+    "program_id": "BnkGG11nrHy2B12wVQeFGZmcddsFvFravRCKQ1oiRAYG",
+    "sha256": "5b8f3da040c59702ab339020c0ff019827bd2133282f02760be114936d552e9b",
+    "bytes": 21904,
+    "authority": "HyCJ3NA8CjxqPRaZVPktxXaky2uYbnd3iJDkvkp9MHvN",
+    "deployed_slot": "1329314",
+    "source": "examplescode/escrow.bunker",
+    "target": "edgenet",
+    "at": "2026-12-20T18:00:40+00:00"
+  },
+  "poll": {
+    "program_id": "BnkNmYgsU7DtGXLX5Yc4pmRBsqGLZt2cik7dcYUg5q4E",
+    "sha256": "0aea5c3d30a939635a89da8b43d66ee5142dd093fdda9e90651809efbc0cb675",
+    "bytes": 19672,
+    "authority": "HyCJ3NA8CjxqPRaZVPktxXaky2uYbnd3iJDkvkp9MHvN",
+    "deployed_slot": "1329333",
+    "source": "examplescode/poll.bunker",
+    "target": "edgenet",
+    "at": "2026-12-20T18:00:44+00:00"
+  },
+  "config": {
+    "program_id": "BnkoCSMs88xMgAsSadGLLtuHpD9kVZ2GYzh2vAAHsYEf",
+    "sha256": "0fa9ebca2bf95e8415f6d0cc035407c9faa8729cabd354125661d739ccfb279d",
+    "bytes": 22928,
+    "authority": "HyCJ3NA8CjxqPRaZVPktxXaky2uYbnd3iJDkvkp9MHvN",
+    "deployed_slot": "1329354",
+    "source": "examplescode/config.bunker",
+    "target": "edgenet",
+    "at": "2026-12-20T18:00:48+00:00"
+  }
+}

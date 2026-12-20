@@ -1,0 +1,197 @@
+{
+  "cluster": "https://edgenet.solana.com",
+  "genesis": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+  "run": "2026-12-20T18-00-54-721Z",
+  "programs": {
+    "hello": "BnkHubTviXP313NBdhRuV9KNwUMGbHNwf56LKZYnDKS4",
+    "tipjar": "BnkRiay13MKxbuCpeungrzzrCX3FS3gnpnHhbj67KvB3",
+    "escrow": "BnkGG11nrHy2B12wVQeFGZmcddsFvFravRCKQ1oiRAYG",
+    "poll": "BnkNmYgsU7DtGXLX5Yc4pmRBsqGLZt2cik7dcYUg5q4E",
+    "config": "BnkoCSMs88xMgAsSadGLLtuHpD9kVZ2GYzh2vAAHsYEf"
+  },
+  "landed": [
+    {
+      "what": "hello.say_hello",
+      "signer": "ml-dsa-44",
+      "txid": "8f751a4304b691a0feca08bfa35efa65408858b4481e74c9d50f8e80587d63b1",
+      "bytes": 3887,
+      "computeUnits": 2088
+    },
+    {
+      "what": "hello.say_hello",
+      "signer": "ml-dsa-44",
+      "txid": "e19afe35f45a3c8e935a14d0c82351d5705edbbe24c2988270eb46b32c5eff04",
+      "bytes": 3887,
+      "computeUnits": 2088
+    },
+    {
+      "what": "tipjar.open",
+      "signer": "ml-dsa-44",
+      "txid": "73c2ee12c04856009ae2bbbea0ae09c338bbb405ead9cb92abdd4d5a18d89d45",
+      "bytes": 3953,
+      "computeUnits": 6055
+    },
+    {
+      "what": "tipjar.tip",
+      "signer": "ed25519",
+      "txid": "d2fad3a083fe356ea3db84ccb3278a5911da4e5094dabd2cd1869ce4ab354679",
+      "bytes": 259,
+      "computeUnits": 1857
+    },
+    {
+      "what": "tipjar.tip",
+      "signer": "ml-dsa-44",
+      "txid": "27a288e97d34adf1237916993be986943327bc4ef8475772bb2b0c9ae5c654b9",
+      "bytes": 3928,
+      "computeUnits": 1857
+    },
+    {
+      "what": "tipjar.withdraw",
+      "signer": "ml-dsa-44",
+      "txid": "e32bd95720be82c13f1e565186462d853feb53df66d69412da6749e89058b2c9",
+      "bytes": 3928,
+      "computeUnits": 3894
+    },
+    {
+      "what": "escrow.make",
+      "signer": "ml-dsa-44",
+      "txid": "ec6fc7dab80093af05bbba3f9aab65c7a6dc9fdf7e4c00f49795f1be8b72f2cc",
+      "bytes": 4009,
+      "computeUnits": 6499
+    },
+    {
+      "what": "escrow.claim",
+      "signer": "ml-dsa-44",
+      "txid": "80469496a25a8257ba0e080e052b71ffd78160b0f62e1c6e0a9b9e64fe0ba2c7",
+      "bytes": 3920,
+      "computeUnits": 2494
+    },
+    {
+      "what": "escrow.make",
+      "signer": "ml-dsa-44",
+      "txid": "1e0adb1c68c612e4a24a7dd8814e3ec2e065166f77fc513eea8272b843aa09dd",
+      "bytes": 4009,
+      "computeUnits": 6499
+    },
+    {
+      "what": "escrow.refund",
+      "signer": "ml-dsa-44",
+      "txid": "099e860f36d44d897f7e808abcb17fd0fbea84ea456ff5394bd89d3ae82f1908",
+      "bytes": 3920,
+      "computeUnits": 2492
+    },
+    {
+      "what": "poll.create",
+      "signer": "ml-dsa-44",
+      "txid": "8856919b820fe480b8717ce7bde81f1793a92720cbf6926aa8d737daf6fc7e04",
+      "bytes": 3969,
+      "computeUnits": 5115
+    },
+    {
+      "what": "poll.vote",
+      "signer": "ml-dsa-44",
+      "txid": "824fae168bcfb9790c5c853575a5481043f6d65ecffeeb1f5d52bb530df2b57c",
+      "bytes": 3987,
+      "computeUnits": 9970
+    },
+    {
+      "what": "poll.vote",
+      "signer": "ml-dsa-44",
+      "txid": "140611345c6acaae3bef732657c48f3736e8538c4db0b09f37d5199ff42be3c4",
+      "bytes": 3987,
+      "computeUnits": 5468
+    },
+    {
+      "what": "poll.vote",
+      "signer": "ml-dsa-44",
+      "txid": "84dd49e4cd192aff940bbb2f0f685856ac50ec4a177b57f099d54e14eb62c5c8",
+      "bytes": 3987,
+      "computeUnits": 5470
+    },
+    {
+      "what": "config.init",
+      "signer": "ml-dsa-44",
+      "txid": "20801751634ee6d1c5cbed5f9643bc709bb86c18b4be85c244320eac3e0a09fb",
+      "bytes": 3955,
+      "computeUnits": 4964
+    },
+    {
+      "what": "config.set_fee",
+      "signer": "ml-dsa-44",
+      "txid": "3b3dadb6cecf44563c745627872b8e9997e5afa19491c765f0afea35a03135f0",
+      "bytes": 3922,
+      "computeUnits": 2171
+    },
+    {
+      "what": "config.propose_admin",
+      "signer": "ml-dsa-44",
+      "txid": "28c713ec72cc2dbe086a223e2f60445f3ba63c6815ab0756e259c6f3ebe4a25e",
+      "bytes": 3952,
+      "computeUnits": 2223
+    },
+    {
+      "what": "config.accept_admin",
+      "signer": "ml-dsa-44",
+      "txid": "2b4de5bb2b5a98f239cfea4dfd86bb7aa85e91e2c685b61248444a4a4b1c039a",
+      "bytes": 3920,
+      "computeUnits": 2199
+    },
+    {
+      "what": "config.set_fee",
+      "signer": "ml-dsa-44",
+      "txid": "d42107360193c4efd8a7e31b0179485c431edb929e3c4f20bd00de5231a870e1",
+      "bytes": 3922,
+      "computeUnits": 2171
+    }
+  ],
+  "refusals": [
+    {
+      "what": "hello by an Ed25519 wallet, with alice's proof",
+      "error": "NotPqSigner"
+    },
+    {
+      "what": "tipjar.withdraw by bob",
+      "error": "WrongSeeds"
+    },
+    {
+      "what": "tipjar.withdraw by an Ed25519 wallet",
+      "error": "NotPqSigner"
+    },
+    {
+      "what": "escrow.refund before the deadline",
+      "error": "BeforeDeadline"
+    },
+    {
+      "what": "escrow.claim by carol",
+      "error": "HasOne"
+    },
+    {
+      "what": "escrow.claim twice",
+      "error": "Settled"
+    },
+    {
+      "what": "escrow.claim after the deadline",
+      "error": "PastDeadline"
+    },
+    {
+      "what": "poll.vote twice",
+      "error": "AlreadyInitialized"
+    },
+    {
+      "what": "poll.vote by an Ed25519 wallet",
+      "error": "NotPqSigner"
+    },
+    {
+      "what": "config.set_fee above the cap",
+      "error": "FeeTooHigh"
+    },
+    {
+      "what": "config.accept_admin by carol",
+      "error": "HasOne"
+    },
+    {
+      "what": "config.set_fee by the old admin",
+      "error": "HasOne"
+    }
+  ]
+}
