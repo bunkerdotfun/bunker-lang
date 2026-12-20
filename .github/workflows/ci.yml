@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  AGAVE_VERSION: v4.1.2
+
+jobs:
+  compiler:
+    name: Compiler and runtime
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+            runtime/bunker-rt/target
+          key: compiler-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'runtime/bunker-rt/Cargo.lock') }}
+      - run: cargo test --release --locked
+      - run: cargo test --release --locked
+        working-directory: runtime/bunker-rt
+      - name: Refused programs are refused
+        run: |
+          for f in tests/bad/*.bunker; do
+            if target/release/bunkerc check "$f"; then echo "$f compiled, but it breaks a rule"; exit 1; fi
+          done
+
+  programs:
+    name: Programs in Solana's VM (both targets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/solana
+            ~/.local/share/solana
+            target
+            tests/vm/target
+          key: programs-${{ runner.os }}-${{ env.AGAVE_VERSION }}-${{ hashFiles('Cargo.lock', 'runtime/bunker-rt/Cargo.lock', 'tests/vm/Cargo.lock') }}
+      - name: Agave (cargo-build-sbf)
+        run: |
+          [ -x ~/.local/share/solana/install/active_release/bin/cargo-build-sbf ] || sh -c "$(curl -sSfL https://release.anza.xyz/${AGAVE_VERSION}/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - run: tools/test.sh
+      - name: The examplescode builds are the ones deployed
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, sys
+          bad = 0
+          for cluster in ("edgenet", "mainnet"):
+              for name, d in json.load(open(f"deployments/{cluster}.json")).items():
+                  so = f"target/bunker/{name}-{cluster}/deploy/{name}.so"
+                  got = hashlib.sha256(open(so, "rb").read()).hexdigest()
+                  ok = got == d["sha256"]
+                  bad += not ok
+                  print(("ok  " if ok else "DIFF"), cluster, name, d["program_id"], got[:16])
+          sys.exit(bad)
+          PY
