@@ -1,0 +1,48 @@
+/// A tip jar. Anyone can tip from any wallet, an ordinary Ed25519 one included;
+/// only the jar's post-quantum owner can take the tips out.
+program tipjar id "BnkRiay13MKxbuCpeungrzzrCX3FS3gnpnHhbj67KvB3"
+
+state Jar {
+    owner: address
+    /// How many tips, and how many lamports in all.
+    tips: u64
+    total: u64
+    bump: u8
+}
+
+event Tipped { jar: address, amount: u64, tips: u64 }
+event Withdrawn { jar: address, amount: u64 }
+
+error ZeroAmount "The amount must be more than zero"
+
+/// Opens the owner's jar, at ["jar", owner]. The owner pays its rent.
+instruction open
+    owner:  pq signer mut
+    jar:    Jar init seeds("jar", owner) payer(owner)
+    system: program System
+{
+    jar.owner = owner.key
+}
+
+/// Tips `amount` lamports. The tipper is only a payer: its address is never stored or used.
+instruction tip(amount: u64)
+    tipper: fee_payer
+    jar:    Jar mut
+    system: program System
+{
+    require amount > 0 else ZeroAmount
+    sol.transfer(tipper, jar, amount)
+    jar.tips += 1
+    jar.total += amount
+    emit Tipped { jar: jar.key, amount, tips: jar.tips }
+}
+
+/// Sends `amount` lamports to the owner. The jar keeps its rent.
+instruction withdraw(amount: u64)
+    owner: pq signer mut
+    jar:   Jar mut seeds("jar", owner) has_one(owner)
+{
+    require amount > 0 else ZeroAmount
+    pay(jar, owner, amount)
+    emit Withdrawn { jar: jar.key, amount }
+}

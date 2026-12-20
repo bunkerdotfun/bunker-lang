@@ -1,0 +1,65 @@
+/// A SOL escrow between two post-quantum wallets. The maker locks lamports for a taker.
+/// The taker can claim them until the deadline; after it, the maker can take them back.
+program escrow id "BnkGG11nrHy2B12wVQeFGZmcddsFvFravRCKQ1oiRAYG"
+
+state Escrow {
+    maker: address
+    taker: address
+    /// The maker's number for this escrow: one maker can have many.
+    seq: u64
+    amount: u64
+    /// The first slot at which the taker can no longer claim.
+    deadline: u64
+    settled: bool
+    bump: u8
+}
+
+event Made { escrow: address, taker: address, amount: u64, deadline: u64 }
+event Claimed { escrow: address, amount: u64 }
+event Refunded { escrow: address, amount: u64 }
+
+error ZeroAmount "The amount must be more than zero"
+error PastDeadline "The deadline has passed"
+error BeforeDeadline "The deadline hasn't passed yet"
+error Settled "This escrow is already claimed or refunded"
+
+/// Locks `amount` lamports for `taker` until slot `deadline`, at ["escrow", maker, seq].
+instruction make(seq: u64, taker: address, amount: u64, deadline: u64)
+    maker:  pq signer mut
+    escrow: Escrow init seeds("escrow", maker, seq) payer(maker)
+    system: program System
+{
+    require amount > 0 else ZeroAmount
+    require deadline > clock.slot else PastDeadline
+    escrow.maker = maker.key
+    escrow.taker = taker
+    escrow.seq = seq
+    escrow.amount = amount
+    escrow.deadline = deadline
+    sol.transfer(maker, escrow, amount)
+    emit Made { escrow: escrow.key, taker, amount, deadline }
+}
+
+/// The taker claims the lamports, before the deadline.
+instruction claim
+    taker:  pq signer mut
+    escrow: Escrow mut has_one(taker)
+{
+    require !escrow.settled else Settled
+    require clock.slot < escrow.deadline else PastDeadline
+    escrow.settled = true
+    pay(escrow, taker, escrow.amount)
+    emit Claimed { escrow: escrow.key, amount: escrow.amount }
+}
+
+/// The maker takes the lamports back, once the deadline has passed.
+instruction refund
+    maker:  pq signer mut
+    escrow: Escrow mut has_one(maker)
+{
+    require !escrow.settled else Settled
+    require clock.slot >= escrow.deadline else BeforeDeadline
+    escrow.settled = true
+    pay(escrow, maker, escrow.amount)
+    emit Refunded { escrow: escrow.key, amount: escrow.amount }
+}

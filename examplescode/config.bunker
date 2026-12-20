@@ -1,0 +1,75 @@
+/// A program's settings with a post-quantum admin: a fee with a cap, a pause switch, and a
+/// two-step admin handover, so the admin can only pass to a key that proves it is post-quantum.
+program config id "BnkoCSMs88xMgAsSadGLLtuHpD9kVZ2GYzh2vAAHsYEf"
+
+/// The highest fee, in basis points (10%).
+const MAX_FEE_BPS: u16 = 1_000
+/// No admin proposed. A pq signer can never have this address.
+const NOBODY: address = "11111111111111111111111111111111"
+
+state Config {
+    admin: address
+    /// The proposed next admin, or NOBODY.
+    pending: address
+    fee_bps: u16
+    paused: bool
+    bump: u8
+}
+
+event FeeSet { config: address, fee_bps: u16 }
+event Paused { config: address, paused: bool }
+event AdminProposed { config: address, pending: address }
+event AdminChanged { config: address, admin: address }
+
+error FeeTooHigh "The fee is above MAX_FEE_BPS"
+error IsPaused "Settings can't change while paused"
+
+/// Creates the settings at ["config", first admin]. The address stays when the admin changes.
+instruction init(fee_bps: u16)
+    admin:  pq signer mut
+    config: Config init seeds("config", admin) payer(admin)
+    system: program System
+{
+    require fee_bps <= MAX_FEE_BPS else FeeTooHigh
+    config.admin = admin.key
+    config.pending = NOBODY
+    config.fee_bps = fee_bps
+    emit FeeSet { config: config.key, fee_bps }
+}
+
+instruction set_fee(fee_bps: u16)
+    admin:  pq signer
+    config: Config mut has_one(admin)
+{
+    require !config.paused else IsPaused
+    require fee_bps <= MAX_FEE_BPS else FeeTooHigh
+    config.fee_bps = fee_bps
+    emit FeeSet { config: config.key, fee_bps }
+}
+
+instruction set_paused(paused: bool)
+    admin:  pq signer
+    config: Config mut has_one(admin)
+{
+    config.paused = paused
+    emit Paused { config: config.key, paused }
+}
+
+/// Step 1: the admin names the next admin. Nothing changes until that key accepts.
+instruction propose_admin(next: address)
+    admin:  pq signer
+    config: Config mut has_one(admin)
+{
+    config.pending = next
+    emit AdminProposed { config: config.key, pending: next }
+}
+
+/// Step 2: the proposed admin accepts, signing with its post-quantum key.
+instruction accept_admin
+    pending: pq signer
+    config:  Config mut has_one(pending)
+{
+    config.admin = pending.key
+    config.pending = NOBODY
+    emit AdminChanged { config: config.key, admin: pending.key }
+}

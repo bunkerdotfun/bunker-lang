@@ -1,0 +1,58 @@
+/// A yes/no poll. Every voter is post-quantum, and each votes once: the vote is an account
+/// at ["ballot", poll, voter], which can only be created once.
+program poll id "BnkNmYgsU7DtGXLX5Yc4pmRBsqGLZt2cik7dcYUg5q4E"
+
+state Poll {
+    creator: address
+    seq: u64
+    yes: u64
+    no: u64
+    /// The first slot at which no more votes count.
+    ends: u64
+    bump: u8
+}
+
+state Ballot {
+    poll: address
+    voter: address
+    approve: bool
+    bump: u8
+}
+
+event Created { poll: address, ends: u64 }
+event Voted { poll: address, voter: address, approve: bool, yes: u64, no: u64 }
+
+error BadEnd "The poll must end after the current slot"
+error Closed "The poll has ended"
+
+/// Opens a poll at ["poll", creator, seq] that takes votes until slot `ends`.
+instruction create(seq: u64, ends: u64)
+    creator: pq signer mut
+    poll:    Poll init seeds("poll", creator, seq) payer(creator)
+    system:  program System
+{
+    require ends > clock.slot else BadEnd
+    poll.creator = creator.key
+    poll.seq = seq
+    poll.ends = ends
+    emit Created { poll: poll.key, ends }
+}
+
+/// Votes yes (`approve`) or no. A second vote by the same voter fails: its ballot exists.
+instruction vote(approve: bool)
+    voter:  pq signer mut
+    poll:   Poll mut
+    ballot: Ballot init seeds("ballot", poll, voter) payer(voter)
+    system: program System
+{
+    require clock.slot < poll.ends else Closed
+    ballot.poll = poll.key
+    ballot.voter = voter.key
+    ballot.approve = approve
+    if approve {
+        poll.yes += 1
+    } else {
+        poll.no += 1
+    }
+    emit Voted { poll: poll.key, voter: voter.key, approve, yes: poll.yes, no: poll.no }
+}

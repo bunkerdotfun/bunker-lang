@@ -1,0 +1,15 @@
+/// Hello, world: the smallest BunkerLang program. Only a post-quantum signer can say hello.
+program hello id "BnkHubTviXP313NBdhRuV9KNwUMGbHNwf56LKZYnDKS4"
+
+event Hello {
+    from: address
+    slot: u64
+}
+
+/// Logs a greeting and emits who sent it, and when.
+instruction say_hello
+    user: pq signer
+{
+    log("Hello from a post-quantum signer!")
+    emit Hello { from: user.key, slot: clock.slot }
+}
